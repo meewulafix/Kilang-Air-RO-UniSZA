@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perancangan Kilang Air RO & Mineral UniSZA - Slaid Pembentangan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(51, 65, 85, 0.8);
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-gold: #fbbf24;
+            --accent-purple: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(56, 189, 248, 0.2);
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+        }
+
+        /* Sidebar Navigation */
+        #sidebar {
+            width: var(--sidebar-width);
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(12px);
+            z-index: 20;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .nav-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.2));
+            color: #fff;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            font-weight: 600;
+        }
+
+        .nav-num {
+            background: rgba(255, 255, 255, 0.1);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .nav-item.active .nav-num {
+            background: var(--accent-blue);
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* Main Presentation Container */
+        #main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            height: 100vh;
+        }
+
+        /* Header Bar */
+        .top-bar {
+            height: 60px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .top-bar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        /* Slides Wrapper */
+        .slides-viewport {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide Content Styling */
+        .slide-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .slide-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 24px;
+            line-height: 1.25;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .card p, .card ul {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .card ul {
+            padding-left: 18px;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .highlight-box h3 {
+            color: var(--accent-gold);
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Tables */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.85rem;
+        }
+
+        .custom-table th, .custom-table td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .custom-table th {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--accent-blue);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .custom-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+        }
+
+        .price-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .total-row {
+            background: rgba(56, 189, 248, 0.15) !important;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .total-row td {
+            color: var(--accent-gold) !important;
+            border-top: 2px solid var(--accent-blue);
+        }
+
+        /* Image Gallery Grids */
+        .image-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .image-card-caption {
+            padding: 12px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Lightbox Modal */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #lightbox-caption {
+            margin-top: 16px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        #lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Bottom Controls & Progress Bar */
+        .bottom-bar {
+            height: 60px;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+            width: 10%;
+            transition: width 0.3s ease;
+        }
+
+        /* Timeline styling */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .timeline-date {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .timeline-title {
+            font-size: 1.05rem;
+            color: #fff;
+            font-weight: 600;
+            margin: 4px 0;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                overflow: visible !important;
+                height: auto !important;
+                background: #fff !important;
+                color: #000 !important;
+                display: block !important;
+            }
+            #sidebar, .top-bar, .bottom-bar, #lightbox {
+                display: none !important;
+            }
+            .slides-viewport {
+                padding: 0 !important;
+            }
+            .slide {
+                display: block !important;
+                page-break-after: always;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                background: #fff !important;
+                color: #000 !important;
+                margin-bottom: 30px;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .slide-title {
+                color: #000 !important;
+                -webkit-text-fill-color: initial !important;
+            }
+            .card {
+                background: #f8fafc !important;
+                border: 1px solid #ddd !important;
+                color: #000 !important;
+            }
+            .card-title {
+                color: #000 !important;
+            }
+            .custom-table th {
+                background: #e2e8f0 !important;
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h2>KILANG AIR UniSZA</h2>
+            <p>Perancangan & Pelaksanaan RO</p>
+        </div>
+        <ul class="nav-list" id="navList">
+            <li class="nav-item active" onclick="goToSlide(1)"><span class="nav-num">1</span> Tajuk Utama</li>
+            <li class="nav-item" onclick="goToSlide(2)"><span class="nav-num">2</span> Latar Belakang & UHSB</li>
+            <li class="nav-item" onclick="goToSlide(3)"><span class="nav-num">3</span> Tujuan Pembentangan</li>
+            <li class="nav-item" onclick="goToSlide(4)"><span class="nav-num">4</span> Kronologi & Transisi</li>
+            <li class="nav-item" onclick="goToSlide(5)"><span class="nav-num">5</span> Galeri Bangunan Kaca</li>
+            <li class="nav-item" onclick="goToSlide(6)"><span class="nav-num">6</span> Kos Membaikpulih</li>
+            <li class="nav-item" onclick="goToSlide(7)"><span class="nav-num">7</span> Spesifikasi Tender</li>
+            <li class="nav-item" onclick="goToSlide(8)"><span class="nav-num">8</span> Hasil Lawatan Kerja</li>
+            <li class="nav-item" onclick="goToSlide(9)"><span class="nav-num">9</span> Galeri Lawatan DKV</li>
+            <li class="nav-item" onclick="goToSlide(10)"><span class="nav-num">10</span> Status Fasa Semasa</li>
+            <li class="nav-item" onclick="goToSlide(11)"><span class="nav-num">11</span> Sesi Pertanyaan (Q&A)</li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="main-container">
+        
+        <!-- Top Action Bar -->
+        <div class="top-bar">
+            <div class="top-bar-title">Slaid Pembentangan Perancangan Kilang Air RO & Mineral UniSZA</div>
+            <div class="controls">
+                <button class="btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+                <button class="btn" onclick="toggleFullscreen()">⚡ Mod Skrin Penuh</button>
+            </div>
+        </div>
+
+        <!-- Slides Viewport -->
+        <div class="slides-viewport">
+
+            <!-- SLIDE 1: TITLE -->
+            <div class="slide active" id="slide-1">
+                <span class="slide-tag">Pembentangan Eksekutif</span>
+                <h1 class="slide-title" style="font-size: 2.5rem; margin-top: 10px;">PERANCANGAN KILANG PEMBOTOLAN AIR REVERSE OSMOSIS (RO) & MINERAL UniSZA</h1>
+                <p style="color: var(--accent-blue); font-size: 1.1rem; font-weight: 600; margin-bottom: 30px;">Cadangan Pembangunan, Perolehan Tender Jentera & Pengoperasian Komersial di Kampus Besut</p>
+                
+                <div class="highlight-box">
+                    <h3>📌 Peruntukan Strategik RMK12</h3>
+                    <p>Menaik taraf sistem pemprosesan air berskala komersial dengan nilai peruntukan <strong>RM 1.615 Juta</strong> di bawah seliaan Pusat Pengurusan Makmal Berpusat (CLMC) dan UniSZA Holdings Sdn. Bhd.</p>
+                </div>
+
+                <div class="grid-3" style="margin-top: 30px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🏛️</div>
+                            <div class="card-title">Penganjur & Pengurusan</div>
+                        </div>
+                        <p>Pusat Pengurusan Makmal Berpusat (CLMC), Universiti Sultan Zainal Abidin (UniSZA).</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">💼</div>
+                            <div class="card-title">Rakan Komersial</div>
+                        </div>
+                        <p>UniSZA Holdings Sdn. Bhd. (UHSB) – Rangkaian Logistik & Kontrak Pengilang OEM.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📍</div>
+                            <div class="card-title">Lokasi Cadangan</div>
+                        </div>
+                        <p>Bangunan Kaca Pejabat Tapak UniSZA Kampus Besut, Terengganu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: LATAR BELAKANG -->
+            <div class="slide" id="slide-2">
+                <span class="slide-tag">1. Latar Belakang</span>
+                <h2 class="slide-title">Air RO Komersial & Kerjasama Strategik UHSB</h2>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🔄</div>
+                            <div class="card-title">Transformasi Fasiliti Air RO</div>
+                        </div>
+                        <ul>
+                            <li>Pusat Pengurusan Makmal Berpusat (CLMC) menyelaraskan projek naik taraf fasiliti pemprosesan air RO.</li>
+                            <li>Mentransformasikan sistem sedia ada daripada skala <strong>Pengajaran & Pembelajaran (PdP)</strong> kepada <strong>Kilang Pengeluaran Komersial Bertaraf Perindustrian</strong>.</li>
+                            <li>Meningkatkan kecekapan pemprosesan, kawalan kebersihan bilik bersih (Cleanroom), dan keselamatan pemprosesan makanan.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🤝</div>
+                            <div class="card-title">Kerjasama Strategik UniSZA Holdings (UHSB)</div>
+                        </div>
+                        <ul>
+                            <li>Penggabungan kepakaran teknikal CLMC bersama kekuatan komersial <strong>UniSZA Holdings Sdn. Bhd. (UHSB)</strong>.</li>
+                            <li>UHSB bertindak menyelia unjuran keuntungan, kontrak pengedaran borong, strategi pasaran Pengilang Peralatan Tulen (OEM), dan Pulangan Pelaburan (ROI).</li>
+                            <li>Memacu agenda kelestarian kewangan universiti melalui penjanan pendapatan bebas kendiri menjelang tahun 2027.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 24px;">
+                    <h3>💡 Visi Kelestarian & Kewangan Universiti</h3>
+                    <p>Kilang ini bukan sahaja membekalkan air botol berkualiti tinggi jenama UniSZA untuk warga kampus dan majlis rasmi, malah menjadi hab perkhidmatan OEM tempatan dan pusat rujukan pengajaran teknologi pengeluaran air terunggul di Pantai Timur.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: TUJUAN -->
+            <div class="slide" id="slide-3">
+                <span class="slide-tag">2. Tujuan Pembentangan</span>
+                <h2 class="slide-title">Objektif Utama Kertas Perancangan</h2>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🔑</div>
+                            <div class="card-title">1. Kelulusan Ruang & Lokasi</div>
+                        </div>
+                        <p>Mendapatkan pertimbangan dan kelulusan rasmi daripada Pejabat Pengarah Kampus Besut (PPKB) bagi peruntukan ruang serta pengoperasian <strong>Bangunan Kaca Pejabat Tapak UniSZA Kampus Besut</strong>.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">⚙️</div>
+                            <div class="card-title">2. Kelulusan Perolehan Tender</div>
+                        </div>
+                        <p>Memohon perakuan perolehan secara tender rasmi bagi barisan pengeluaran jentera utama berkapasiti <strong>6,000 Botol/Jam (BPH)</strong> di bawah Peruntukan RMK12 bernilai <strong>RM1.615 Juta</strong>.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📜</div>
+                            <div class="card-title">3. Pematuhan Kawal Selia</div>
+                        </div>
+                        <p>Memastikan persediaan premis memenuhi piawaian ketat agensi penguatkuasa: KKM (Lesen 163 & GMP), JMG (GP.19 & GP.27), JKKP/DOSH (CF Bejana Tekanan), dan JAKIM (Halal).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: KRONOLOGI & TRANSISI -->
+            <div class="slide" id="slide-4">
+                <span class="slide-tag">3. Kronologi & Pelaksanaan</span>
+                <h2 class="slide-title">Kronologi Permohonan, Kelulusan & Transisi Bangunan Kaca</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">1 April 2026</div>
+                        <div class="timeline-title">Kelulusan JKPU Bil. 12/2026 (Kertas Bil. 848/2025-3)</div>
+                        <div class="timeline-desc">Mesyuarat Jawatankuasa Pengurusan Universiti (JKPU) memperakukan kaedah perolehan secara tender bagi jentera pengilangan utama Air RO & Mineral di CLMC.</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">22 April 2026</div>
+                        <div class="timeline-title">Lawatan Kerja Industri Benchmarking</div>
+                        <div class="timeline-desc">Lawatan penanda aras ke Zul Design Autotronic (Vending Dispenser), WR Manufacturing (Cleanroom & Blowing Integrasi), dan Darul Khusus Venture / DKV (Lesen KKM 163 & OEM MAS/Ramly).</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">10 Mei 2026</div>
+                        <div class="timeline-title">Kertas Cadangan Permohonan Kelulusan Tapak UKB Tembila</div>
+                        <div class="timeline-desc">Permohonan rasmi peruntukan ruang tapak 9,242.4 m² bersebelahan Pejabat Tapak UniSZA Kampus Besut disediakan oleh Pengurus Projek, disemak CLMC dan disahkan oleh Pengarah Kampus Besut.</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">16 Jun 2026</div>
+                        <div class="timeline-title">Mesyuarat Pegawai Eksekutif Kampus Besut Bil. 5/2026</div>
+                        <div class="timeline-desc">Bersidang mengenai Penempatan Peralatan Air RO & Mineral. Ahli mesyuarat memperakukan serta menyokong penuh cadangan pengambilalihan dan menaik taraf Bangunan Kaca Pejabat Tapak.</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">28 Jun 2026</div>
+                        <div class="timeline-title">Penyerahan Pelan Seni Bina (Architectural Drawing) PPHB</div>
+                        <div class="timeline-desc">Surat Rasmi PPHB (Ruj: UniSZA.200-3/1/2 Jld.7 (5)) daripada Pengarah PPHB (Ir. Wan Mohd Muslim) memajukan Pelan Seni Bina keseluruhan Bangunan Kaca Pejabat Tapak Kampus Besut kepada Pengarah CLMC.</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">7 Julai 2026</div>
+                        <div class="timeline-title">Permohonan Kelulusan Ruang & Naik Taraf Bangunan Kaca (TNC P&I)</div>
+                        <div class="timeline-desc">Surat Rasmi CLMC (Ruj: UniSZA.500-4/7/1 Jld.3 (75)) daripada Pengarah CLMC kepada TNC (P&I) (Prof. Ts. Dr. Shukor) mengangkat permohonan rasmi kelulusan pengambilalihan & penambahbaikan Bangunan Kaca (Diterima Pejabat TNC 9 Julai 2026).</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">15 Julai 2026</div>
+                        <div class="timeline-title">Mesyuarat Penyediaan Spesifikasi Tender (V4)</div>
+                        <div class="timeline-desc">Mesyuarat Jawatankuasa Penentuan & Penyediaan Spesifikasi Tender Bil. 1/2026 dipengerusikan Timbalan Pengarah CLMC memuktamadkan dokumen teknikal pembekalan jentera 6,000 BPH.</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <h3>⚠️ REMARK: Transisi Permohonan Tapak kepada Bangunan Kaca</h3>
+                    <p style="margin-bottom: 8px;"><strong>Perancangan Awal:</strong> Permohonan peruntukan tanah seluas 9,242.4 m² bersebelahan Pejabat Tapak untuk pembinaan struktur fizikal baharu (4,000 - 6,000 kaki persegi).</p>
+                    <p><strong>Perkembangan Transisi (Remark):</strong> Bagi mempercepatkan operasi (Fasa 1 Pintasan Pantas / De-risking) serta mengurangkan kos pembinaan baharu, permohonan ditumpukan kepada <strong>pengoptimuman dan menaik taraf Bangunan Kaca Pejabat Tapak UniSZA Kampus Besut</strong> sedia ada sebagai premis kilang, lengkap dengan pengintegrasian bekalan air/elektrik dan pemasangan Sub-Meter Pukal Industri 3-Fasa.</p>
+                </div>
+
+                <!-- DOKUMEN & SURAT RASMI LAMPIRAN -->
+                <div class="card" style="margin-top: 20px; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(56, 189, 248, 0.3);">
+                    <div class="card-header">
+                        <div class="card-icon">📂</div>
+                        <div class="card-title" style="color: var(--accent-blue);">Surat Rasmi & Dokumen Permohonan Terkini (Lampiran)</div>
+                    </div>
+                    <div class="grid-3" style="margin-top: 14px;">
+                        <div class="card" style="background: rgba(15, 23, 42, 0.7); text-align: center; padding: 14px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 6px;">📄</div>
+                            <div style="font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 4px;">Permohonan Kelulusan Ruang & Naik Taraf</div>
+                            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 10px;">7 Julai 2026 | Ruj: UniSZA.500-4/7/1 Jld.3 (75)</p>
+                            <div style="display: flex; gap: 6px; justify-content: center;">
+                                <button class="btn" style="padding: 4px 8px; font-size: 0.75rem;" onclick="openLightbox('doc1_p1.png', 'Surat Permohonan Kelulusan Ruang & Naik Taraf Bangunan Kaca (7 Julai 2026)')">🔍 Papar Surat</button>
+                                <a href="PERMOHONAN KELULUSAN RUANG & MENAIKTARAF BANGUNAN KACA PEJABAT TAPAK, UniSZA KAMPUS BESUT UNTUK PROJEK KILANG AIR RO UniSZA.pdf" target="_blank" class="btn" style="padding: 4px 8px; font-size: 0.75rem;">📥 Buka PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: rgba(15, 23, 42, 0.7); text-align: center; padding: 14px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 6px;">📐</div>
+                            <div style="font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 4px;">Penyerahan Pelan Seni Bina (Drawing) PPHB</div>
+                            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 10px;">28 Jun 2026 | Ruj: UniSZA.200-3/1/2 Jld.7 (5)</p>
+                            <div style="display: flex; gap: 6px; justify-content: center;">
+                                <button class="btn" style="padding: 4px 8px; font-size: 0.75rem;" onclick="openLightbox('doc2_p1.png', 'Surat Penyerahan Pelan Seni Bina PPHB (28 Jun 2026)')">🔍 Papar Surat</button>
+                                <a href="PERMOHONAN MENDAPATKAN PELAN SENI BINA (ARCHITECTURAL DRAWING) KESELURUHAN BAGU BANGUNAN KACA PEJABAT TAPAK UNISZA KAMPUS BESUT.pdf" target="_blank" class="btn" style="padding: 4px 8px; font-size: 0.75rem;">📥 Buka PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background: rgba(15, 23, 42, 0.7); text-align: center; padding: 14px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 6px;">📜</div>
+                            <div style="font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 4px;">Kertas Cadangan Permohonan Tapak UKB</div>
+                            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 10px;">10 Mei 2026 | Disahkan Pengarah UKB</p>
+                            <div style="display: flex; gap: 6px; justify-content: center;">
+                                <a href="100526 - PERMOHON KELULUSAN TAPAK KILANG AIR RO DI UKB TEMBILA.pdf" target="_blank" class="btn" style="padding: 4px 8px; font-size: 0.75rem;">📥 Buka PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: GALERI BANGUNAN KACA -->
+            <div class="slide" id="slide-5">
+                <span class="slide-tag">4. Pelan & Gambar Tapak</span>
+                <h2 class="slide-title">Gambar Bangunan Kaca & Pelan Susun Atur Kilang Air RO</h2>
+                
+                <div class="grid-4">
+                    <div class="image-card" onclick="openLightbox('GAMBAR TAPAK LOKASI JENTERA.jpg', 'Tapak Utama Bangunan Kaca / Lokasi Jentera 1')">
+                        <img src="GAMBAR TAPAK LOKASI JENTERA.jpg" alt="Lokasi Jentera 1">
+                        <div class="image-card-caption">Tapak Utama / Jentera 1</div>
+                    </div>
+                    <div class="image-card" onclick="openLightbox('GAMBAR TAPAK LOKASI JENTERA 2.jpg', 'Lokasi Jentera 2 - Ruang Cleanroom')">
+                        <img src="GAMBAR TAPAK LOKASI JENTERA 2.jpg" alt="Lokasi Jentera 2">
+                        <div class="image-card-caption">Lokasi Jentera 2</div>
+                    </div>
+                    <div class="image-card" onclick="openLightbox('GAMBAR TAPAK LOKASI JENTERA 3.jpg', 'Lokasi Jentera 3 - Laluan Pembotolan')">
+                        <img src="GAMBAR TAPAK LOKASI JENTERA 3.jpg" alt="Lokasi Jentera 3">
+                        <div class="image-card-caption">Lokasi Jentera 3</div>
+                    </div>
+                    <div class="image-card" onclick="openLightbox('GAMBAR TAPAK LOKASI JENTERA 4.jpg', 'Lokasi Jentera 4 - Kawasan Pembungkusan')">
+                        <img src="GAMBAR TAPAK LOKASI JENTERA 4.jpg" alt="Lokasi Jentera 4">
+                        <div class="image-card-caption">Lokasi Jentera 4</div>
+                    </div>
+                </div>
+
+                <div class="grid-4" style="margin-top: 16px;">
+                    <div class="image-card" onclick="openLightbox('LOKASI STOCK BUFFER.jpg', 'Lokasi Stock Buffer / Storage Area')">
+                        <img src="LOKASI STOCK BUFFER.jpg" alt="Stock Buffer">
+                        <div class="image-card-caption">Lokasi Stock Buffer</div>
+                    </div>
+                    <div class="image-card" onclick="openLightbox('Lokasi Tank dan RO system.jpeg', 'Lokasi Tangki Air dan Sistem Penapisan RO')">
+                        <img src="Lokasi Tank dan RO system.jpeg" alt="Tank & RO System">
+                        <div class="image-card-caption">Lokasi Tank & Sistem RO</div>
+                    </div>
+                    <div class="image-card" onclick="openLightbox('Pelan cadangan RO Water line.jpeg', 'Pelan Cadangan Saluran RO Water Line')">
+                        <img src="Pelan cadangan RO Water line.jpeg" alt="RO Line Plan">
+                        <div class="image-card-caption">Pelan Cadangan RO Line</div>
+                    </div>
+                    <div class="image-card" onclick="openLightbox('Pelan Zon Area.jpeg', 'Pelan Pembahagian Zon Area (Cleanroom & Utiliti)')">
+                        <img src="Pelan Zon Area.jpeg" alt="Zon Area Plan">
+                        <div class="image-card-caption">Pelan Zon Area</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: KOS MEMBAIKPULIH -->
+            <div class="slide" id="slide-6">
+                <span class="slide-tag">5. Anggaran Implikasi Kewangan</span>
+                <h2 class="slide-title">Kos Membaikpulih Bangunan Kaca (Ruj: sh/00126)</h2>
+                
+                <p style="color: var(--accent-gold); font-weight: 600; margin-bottom: 12px;">⚠️ Nota Utama: Anggaran kos membaikpulih ini TIDAK TERMASUK kos pendawaian elektrik / wiring.</p>
+
+                <div style="max-height: 380px; overflow-y: auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Bil</th>
+                                <th>Butiran Kerja Membaikpulih</th>
+                                <th>Kuantiti / Unit</th>
+                                <th>Harga Seunit (RM)</th>
+                                <th>Jumlah (RM)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Kerja Permulaan & kelengkapan kerja (papan tanda amaran, tenaga kerja)</td>
+                                <td>Pukal</td>
+                                <td>500.00</td>
+                                <td><span class="price-badge">500.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>EPOXY: Membersihkan lantai (423 m²) & menyapu lapisan epoxy lantai</td>
+                                <td>423 m² / Pukal</td>
+                                <td>35.00</td>
+                                <td><span class="price-badge">15,805.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Gutter: Membuka gutter rosak & menukar Gutter GI baru (skylift 1½'L x 8"T)</td>
+                                <td>41 m</td>
+                                <td>230.00</td>
+                                <td><span class="price-badge">9,430.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Ramp: Memecah dinding & membina ramp saiz 3' x 10'</td>
+                                <td>1 No / Pukal</td>
+                                <td>1,500.00</td>
+                                <td><span class="price-badge">2,000.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Membuka siling rosak & menukar siling gantung jenis Metal Panel (skylift)</td>
+                                <td>22 m²</td>
+                                <td>350.00</td>
+                                <td><span class="price-badge">7,700.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Membersih dan meletakkan silikon semula cermin tingkap</td>
+                                <td>54 m</td>
+                                <td>30.00</td>
+                                <td><span class="price-badge">1,620.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Membina kaki lima termasuk pemasangan BRC dan tambahan tanah</td>
+                                <td>60 m²</td>
+                                <td>150.00</td>
+                                <td><span class="price-badge">9,000.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>Membuka dan membuang dinding cementboard sedia ada saiz 8' x 8'</td>
+                                <td>7 Nos</td>
+                                <td>300.00</td>
+                                <td><span class="price-badge">2,100.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Cat: Cat semula dinding dalaman (300 m²) & Weather Shield luaran (150 m²)</td>
+                                <td>450 m²</td>
+                                <td>40 - 50</td>
+                                <td><span class="price-badge">19,500.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Membuka paip GI lama & memasang paip PVC 4" (panjang 20')</td>
+                                <td>4 Nos</td>
+                                <td>500.00</td>
+                                <td><span class="price-badge">2,000.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>Membersih & mencuci saluran paip 8" dan longkang tapak</td>
+                                <td>61 m</td>
+                                <td>25.00</td>
+                                <td><span class="price-badge">1,525.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>Membekal & memasang pagar tangki air Metal Deck G26 (tinggi 16') & tetulang</td>
+                                <td>128 m²</td>
+                                <td>180.00</td>
+                                <td><span class="price-badge">23,040.00</span></td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>Kebersihan di tapak kerja selepas siap kerja</td>
+                                <td>Pukal</td>
+                                <td>1,000.00</td>
+                                <td><span class="price-badge">1,000.00</span></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="4" style="text-align: right;">JUMLAH KESELURUHAN SEBUTHARGA MEMBAIKPULIH:</td>
+                                <td>RM 95,220.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: SPESIFIKASI TENDER -->
+            <div class="slide" id="slide-7">
+                <span class="slide-tag">6. Spesifikasi Teknikal</span>
+                <h2 class="slide-title">Spesifikasi Tender Rasmi Barisan Pengeluaran (6,000 BPH)</h2>
+                
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">Hasil Perbincangan Mesyuarat Penyediaan Spesifikasi Tender Bil. 1/2026 pada 15 Julai 2026.</p>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">💧</div>
+                            <div class="card-title">Sistem Rawatan Air (Pre-Treatment & RO)</div>
+                        </div>
+                        <ul>
+                            <li><strong>Penapis Pasir Silika & Karbon Aktif:</strong> Kapasiti 12T/jam, keluli SUS304.</li>
+                            <li><strong>Sistem Membran RO:</strong> Membran 2-peringkat penyingkiran bendasing 99.5%.</li>
+                            <li><strong>Sanitasi Mikroba:</strong> Penjana Ozon (30g/jam) & Pensteril UV Industri.</li>
+                            <li><strong>Tempoh Jaminan:</strong> Wajib 24 bulan (2 tahun) perlindungan penuh.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🏭</div>
+                            <div class="card-title">Mesin Pembotolan 3-in-1 (Monoblock)</div>
+                        </div>
+                        <ul>
+                            <li><strong>Konfigurasi 16-16-5:</strong> 16 stesen bilas, 16 stesen isian, 5 stesen penutup.</li>
+                            <li><strong>Kelajuan Operasi:</strong> 6,000 Botol/Jam (BPH).</li>
+                            <li><strong>Piawaian Hygiene:</strong> Operasi dalam Positive Pressure Cleanroom HEPA filter.</li>
+                            <li><strong>Pembungkusan:</strong> Shrink Sleeve Labeling (150 BPM) & PE Shrink Wrapper.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 16px; padding: 14px;">
+                    <h3>⚖️ Pematuhan Agensi Kawal Selia (Mandatori)</h3>
+                    <p style="font-size: 0.85rem;">Mesti mematuhi syarat KKM (Lesen 163 / GMP), JKKP/DOSH (Sijil Perakuan Kelayakan CF Bejana Tekanan UPV & Dandang Stim 18KW), JAKIM (Sistem Jaminan Halal), dan JMG (Buffer Zone). Denda ketidakpatuhan JKKP dinaikkan sehingga <strong>RM500,000 (Akta 514)</strong>.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: HASIL LAWATAN KERJA -->
+            <div class="slide" id="slide-8">
+                <span class="slide-tag">7. Lawatan Kerja Industri</span>
+                <h2 class="slide-title">Dapatan & Penanda Aras (Benchmarking) Industri</h2>
+                
+                <p style="color: var(--accent-blue); font-size: 0.9rem; font-weight: 600; margin-bottom: 16px;">Hasil LAWATAN KERJA BAGI POTENSI PROJEK PENAMBAHBAIKAN SISTEM TELAGA PAIP DAN PEMBOTOLAN AIR MINUMAN PROSES OSMOSIS BERBALIK (RO) UniSZA</p>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🤖</div>
+                            <div class="card-title">Zul Design Autotronic</div>
+                        </div>
+                        <p><strong>Fokus Kelestarian Kampus:</strong> Cadangan menempatkan Vending Water Dispenser automatik (2 unit UniSZA Gong Badak, 1 unit UniSZA Besut) untuk kempen pengurangan penggunaan botol plastik.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🏗️</div>
+                            <div class="card-title">WR Manufacturing</div>
+                        </div>
+                        <p><strong>Model Integrasi Bekalan:</strong> Piawaian Cleanroom bertekanan positif HEPA. Integrasi mesin Blowing (peniupan preform botol) dan Monoblock (Bilas-Isi-Tutup) bawah 1 bumbung bagi penjimatan OPEX.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🏢</div>
+                            <div class="card-title">DKV Sdn. Bhd.</div>
+                        </div>
+                        <p><strong>Model Komersial GLC:</strong> Anak syarikat KSSB (MBI Selangor). Lesen KKM 163 (telaga tiub >100m, abstraksi JMG 34 juta liter/thn) & Kontrak OEM berkeuntungan tinggi (MAS, FireFly, Ramly Burger).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: GALERI LAWATAN DKV -->
+            <div class="slide" id="slide-9">
+                <span class="slide-tag">8. Galeri Industri</span>
+                <h2 class="slide-title">Gambar Lawatan Kilang Air DKV & Rakan Industri</h2>
+                
+                <div class="grid-2">
+                    <div class="image-card" onclick="openLightbox('Gambar Kilang Darul Khusus Venture (DKV) Sdn. Bhd.jpg', 'Fasiliti Loji Pemprosesan Air Darul Khusus Venture (DKV) Sdn. Bhd.')">
+                        <img src="Gambar Kilang Darul Khusus Venture (DKV) Sdn. Bhd.jpg" alt="Kilang DKV" style="height: 220px;">
+                        <div class="image-card-caption">Kilang Darul Khusus Venture (DKV) Sdn. Bhd.</div>
+                    </div>
+
+                    <div class="image-card" onclick="openLightbox('Gambar stock buffer  kilang Darul Khusus Venture (DKV) Sdn. Bhd.,.jpg', 'Kawasan Gudang & Stock Buffer DKV (Keluasan 12,000 sq ft / 35,000 karton)')">
+                        <img src="Gambar stock buffer  kilang Darul Khusus Venture (DKV) Sdn. Bhd.,.jpg" alt="Stock Buffer DKV" style="height: 220px;">
+                        <div class="image-card-caption">Gudang & Stock Buffer Kilang DKV</div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 16px;">
+                    <div class="image-card" onclick="openLightbox('Gambar zul design dan UHSB.jpg', 'Sesi Sesi Perbincangan Teknikal Bersama Zul Design Autotronic & UniSZA Holdings')">
+                        <img src="Gambar zul design dan UHSB.jpg" alt="Zul Design & UHSB" style="height: 220px;">
+                        <div class="image-card-caption">Perbincangan Bersama Zul Design & UHSB</div>
+                    </div>
+
+                    <div class="image-card" onclick="openLightbox('Gambar bersama pengurus dan engineer KSSB.jpg', 'Sesi Sesi Penanda Aras Bersama Pengurus dan Jurutera Kumpulan Semesta Sdn Bhd (KSSB)')">
+                        <img src="Gambar bersama pengurus dan engineer KSSB.jpg" alt="KSSB Engineer" style="height: 220px;">
+                        <div class="image-card-caption">Sesi Bersama Pengurus & Jurutera KSSB</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: STATUS FASA SEMASA -->
+            <div class="slide" id="slide-10">
+                <span class="slide-tag">9. Status Terkini</span>
+                <h2 class="slide-title">Status Fasa Semasa & Pelan Tindakan Susulan</h2>
+                
+                <div class="highlight-box" style="border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.1);">
+                    <h3 style="color: var(--accent-gold); font-size: 1.2rem;">📌 Status Fasa Terkini Projek</h3>
+                    <p style="font-size: 1.05rem; color: #fff; font-weight: 500;">
+                        Projek kini berada pada fasa <strong>MASIH MENUNGGU KELULUSAN RUANG SERTA PENYERAHAN LOKASI TERSEBUT (BANGUNAN KACA PEJABAT TAPAK) KEPADA CLMC SECARA RASMI</strong> daripada pihak Pejabat Pengarah Kampus Besut (PPKB) / PPHB.
+                    </p>
+                </div>
+
+                <div class="grid-3" style="margin-top: 24px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">1️⃣</div>
+                            <div class="card-title">Serahan Lokasi Rasmi</div>
+                        </div>
+                        <p>Mendapatkan kelulusan bertulis dan dokumen penyerahan tapak Bangunan Kaca kepada CLMC.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">2️⃣</div>
+                            <div class="card-title">Pelaksanaan Tender RMK12</div>
+                        </div>
+                        <p>Mengangkat dokumen spesifikasi tender rasmi (V4) untuk proses pembidaan jentera 6,000 BPH.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">3️⃣</div>
+                            <div class="card-title">Kerja Naiktaraf Premis</div>
+                        </div>
+                        <p>Memulakan kerja baik pulih fizikal (Epoxy, Cleanroom, Ramp) bernilai RM95,220.00 & kelulusan KKM/JMG.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: Q&A -->
+            <div class="slide" id="slide-11">
+                <span class="slide-tag">10. Penutup</span>
+                <h2 class="slide-title" style="font-size: 2.5rem; text-align: center; margin-top: 20px;">SESI PERTANYAAN & CADANGAN</h2>
+                
+                <p style="text-align: center; color: var(--accent-blue); font-size: 1.2rem; margin-bottom: 40px;">Bicara Muafakat Menuju Pengoperasian Komersial Kilang Air UniSZA 2027</p>
+
+                <div class="card" style="text-align: center; padding: 40px; max-width: 600px; margin: 0 auto; background: rgba(30, 41, 59, 0.9);">
+                    <div style="font-size: 3rem; margin-bottom: 16px;">❓💬</div>
+                    <h3 style="color: #fff; font-family: 'Outfit', sans-serif; font-size: 1.4rem; margin-bottom: 12px;">Ruang Pertanyaan & Cadangan Pembuka</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                        Mohon pandangan, cadangan penambahbaikan, dan pertimbangan kelulusan daripada Pengerusi serta Ahli Mesyuarat.
+                    </p>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.85rem;">
+                    Sekian, Terima Kasih.<br>
+                    <strong>Pusat Pengurusan Makmal Berpusat (CLMC) & UniSZA Holdings Sdn. Bhd.</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Controls Bar -->
+        <div class="bottom-bar">
+            <button class="btn" onclick="prevSlide()">◀️ Slaid Sebelum</button>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+
+            <span id="slideIndicator" style="font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--accent-blue);">Slaid 1 daripada 11</span>
+
+            <button class="btn" onclick="nextSlide()">Slaid Seterusnya ▶️</button>
+        </div>
+
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox">
+        <span id="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="Enlarged view">
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 11;
+
+        function showSlide(index) {
+            if (index < 1) index = 1;
+            if (index > totalSlides) index = totalSlides;
+
+            currentSlide = index;
+
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+            // Update Nav list
+            document.querySelectorAll('.nav-item').forEach((item, idx) => {
+                if (idx + 1 === currentSlide) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Update progress bar & indicator
+            const percentage = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('slideIndicator').innerText = `Slaid ${currentSlide} daripada ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Lightbox Functions
+        function openLightbox(imgSrc, caption) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').innerText = caption;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
