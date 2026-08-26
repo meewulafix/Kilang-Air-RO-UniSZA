@@ -816,9 +816,50 @@
             </div>
         </div>
 
-        <!-- SLIDE 10: STATUS FASA SEMASA -->
+        <!-- SLIDE 10: PERANCANGAN & UNJURAN OPERASI -->
         <div class="slide" id="slide-10">
-            <span class="slide-tag">9. Status Terkini</span>
+            <span class="slide-tag">9. Unjuran Operasi</span>
+            <h2 class="slide-title">Unjuran Prestasi & Nilai Agregat Projek</h2>
+
+            <div style="margin-bottom: 12px; text-align: center;">
+                <a href="Perancangan Operasi.pdf" target="_blank" class="nav-btn" style="display: inline-block; padding: 6px 14px; font-size: 0.8rem; text-decoration: none; border-color: var(--accent-cyan);">
+                    📥 Buka Dokumen Penuh (PDF)
+                </a>
+            </div>
+
+            <!-- Metric Summary Cards -->
+            <div class="m-card" style="border-left: 4px solid var(--accent-cyan);">
+                <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Pencapaian Semasa (2025–2026)</div>
+                <div style="font-size: 1.3rem; font-weight: 800; color: var(--accent-cyan); font-family: 'Outfit'; margin: 2px 0;">RM 25,578.00</div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">📦 <strong>2,553 Kotak</strong> (61,272 Botol)<br><span style="color: var(--accent-emerald);">✔️ RM 8,388.00 Sah SAGA</span></div>
+            </div>
+
+            <div class="m-card" style="border-left: 4px solid var(--accent-gold);">
+                <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Sasaran Industri (Tahun 2027)</div>
+                <div style="font-size: 1.3rem; font-weight: 800; color: var(--accent-gold); font-family: 'Outfit'; margin: 2px 0;">RM 74,400.00</div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">🏭 <strong>6,100 Kotak</strong> (146,400 Botol)<br>Pasaran Luar & Runcit Kampus</div>
+            </div>
+
+            <div class="m-card" style="border-left: 4px solid var(--accent-emerald); background: rgba(16, 185, 129, 0.1);">
+                <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Nilai Agregat Kumulatif Projek</div>
+                <div style="font-size: 1.4rem; font-weight: 800; color: var(--accent-emerald); font-family: 'Outfit'; margin: 2px 0;">RM 99,978.00</div>
+                <div style="font-size: 0.8rem; color: #cbd5e1;">🌟 <strong>8,653 Kotak</strong> (207,672 Botol 350ml)</div>
+            </div>
+
+            <!-- Details Card -->
+            <div class="m-card">
+                <div class="m-card-header">
+                    <div class="m-icon">📊</div>
+                    <div class="m-card-title">Perincian Prestasi & Sasaran</div>
+                </div>
+                <p style="font-size: 0.8rem; margin-bottom: 6px;"><strong>1. Prestasi Semasa (RM25,578):</strong> Tajaan/CSR RM12,500 + Jualan PTj & Pelajar RM13,078 (RM8,388 telah masuk SAGA).</p>
+                <p style="font-size: 0.8rem;"><strong>2. Sasaran Industri 2027 (RM74,400):</strong> Pasaran Komersial Luar 6,000 kotak (RM72k) + Pasaran Runcit Kampus 100 kotak (RM2.4k).</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: STATUS FASA SEMASA -->
+        <div class="slide" id="slide-11">
+            <span class="slide-tag">10. Status Terkini</span>
             <h2 class="slide-title">Status Fasa Semasa Projek</h2>
 
             <div class="banner-highlight" style="border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.15);">
@@ -853,9 +894,9 @@
             </div>
         </div>
 
-        <!-- SLIDE 11: Q&A -->
-        <div class="slide" id="slide-11">
-            <span class="slide-tag">10. Penutup</span>
+        <!-- SLIDE 12: Q&A -->
+        <div class="slide" id="slide-12">
+            <span class="slide-tag">11. Penutup</span>
             <h2 class="slide-title" style="text-align: center; font-size: 1.6rem; margin-top: 20px;">SESI PERTANYAAN & CADANGAN</h2>
 
             <div class="m-card" style="text-align: center; padding: 24px; margin-top: 20px;">
@@ -895,8 +936,9 @@
             <li class="drawer-item" onclick="mGoToSlide(7)">7. Spesifikasi Tender</li>
             <li class="drawer-item" onclick="mGoToSlide(8)">8. Hasil Lawatan Kerja</li>
             <li class="drawer-item" onclick="mGoToSlide(9)">9. Galeri Lawatan DKV</li>
-            <li class="drawer-item" onclick="mGoToSlide(10)">10. Status Fasa Semasa</li>
-            <li class="drawer-item" onclick="mGoToSlide(11)">11. Sesi Pertanyaan (Q&A)</li>
+            <li class="drawer-item" onclick="mGoToSlide(10)">10. Perancangan Operasi</li>
+            <li class="drawer-item" onclick="mGoToSlide(11)">11. Status Fasa Semasa</li>
+            <li class="drawer-item" onclick="mGoToSlide(12)">12. Sesi Pertanyaan (Q&A)</li>
         </ul>
     </div>
 
@@ -909,7 +951,7 @@
 
     <script>
         let mCurrentSlide = 1;
-        const mTotalSlides = 11;
+        const mTotalSlides = 12;
 
         function mShowSlide(idx) {
             if (idx < 1) idx = 1;

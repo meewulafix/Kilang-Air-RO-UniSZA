@@ -579,8 +579,9 @@
             <li class="nav-item" onclick="goToSlide(7)"><span class="nav-num">7</span> Spesifikasi Tender</li>
             <li class="nav-item" onclick="goToSlide(8)"><span class="nav-num">8</span> Hasil Lawatan Kerja</li>
             <li class="nav-item" onclick="goToSlide(9)"><span class="nav-num">9</span> Galeri Lawatan DKV</li>
-            <li class="nav-item" onclick="goToSlide(10)"><span class="nav-num">10</span> Status Fasa Semasa</li>
-            <li class="nav-item" onclick="goToSlide(11)"><span class="nav-num">11</span> Sesi Pertanyaan (Q&A)</li>
+            <li class="nav-item" onclick="goToSlide(10)"><span class="nav-num">10</span> Perancangan Operasi</li>
+            <li class="nav-item" onclick="goToSlide(11)"><span class="nav-num">11</span> Status Fasa Semasa</li>
+            <li class="nav-item" onclick="goToSlide(12)"><span class="nav-num">12</span> Sesi Pertanyaan (Q&A)</li>
         </ul>
     </div>
 
@@ -1075,9 +1076,125 @@
                 </div>
             </div>
 
-            <!-- SLIDE 10: STATUS FASA SEMASA -->
+            <!-- SLIDE 10: PERANCANGAN & UNJURAN OPERASI (DARI DOKUMEN PERANCANGAN OPERASI) -->
             <div class="slide" id="slide-10">
-                <span class="slide-tag">9. Status Terkini</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                    <div>
+                        <span class="slide-tag">9. Unjuran Prestasi & Perancangan Operasi</span>
+                        <h2 class="slide-title" style="margin-bottom: 6px;">Unjuran Prestasi Tahunan (2025–2026) & Sasaran Industri 2027</h2>
+                    </div>
+                    <a href="Perancangan Operasi.pdf" target="_blank" class="btn" style="background: rgba(56, 189, 248, 0.2); border-color: var(--accent-blue);">
+                        📥 Buka Dokumen Penuh (PDF)
+                    </a>
+                </div>
+
+                <!-- KPI Summary Cards -->
+                <div class="grid-3" style="margin-bottom: 20px;">
+                    <div class="card" style="border-left: 4px solid var(--accent-blue);">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Pencapaian Semasa (2025–2026)</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-blue); font-family: 'Outfit'; margin: 4px 0;">RM 25,578.00</div>
+                        <div style="font-size: 0.85rem; color: #cbd5e1;">📦 <strong>2,553 Kotak</strong> (61,272 Botol 350ml)<br><span style="color: var(--accent-emerald);">✔️ RM 8,388.00 Terkredit SAGA</span></div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--accent-gold);">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Sasaran Industri (Tahun 2027)</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); font-family: 'Outfit'; margin: 4px 0;">RM 74,400.00</div>
+                        <div style="font-size: 0.85rem; color: #cbd5e1;">🏭 <strong>6,100 Kotak</strong> (146,400 Botol)<br>Peluasan Pasaran Luar & Runcit Kampus</div>
+                    </div>
+
+                    <div class="card" style="border-left: 4px solid var(--accent-emerald); background: rgba(16, 185, 129, 0.1);">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Nilai Agregat Kumulatif Projek</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--accent-emerald); font-family: 'Outfit'; margin: 4px 0;">RM 99,978.00</div>
+                        <div style="font-size: 0.85rem; color: #cbd5e1;">🌟 <strong>8,653 Kotak</strong> (207,672 Botol 350ml)<br>Komersial Penuh Berskala Industri</div>
+                    </div>
+                </div>
+
+                <!-- Table from Document -->
+                <div style="max-height: 250px; overflow-y: auto; margin-bottom: 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Fasa / Tahun</th>
+                                <th>Status & Skop Operasi</th>
+                                <th>Kuantiti (Kotak)</th>
+                                <th>Kos CLMC (Tajaan/CSR)</th>
+                                <th>Nilai Jualan Operasi</th>
+                                <th>Terimaan SAGA</th>
+                                <th>Nilai Keseluruhan / Unjuran</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2025</strong></td>
+                                <td>Operasi Awal Bengkel <em>(Hi-Tea Konvo, Sukan, FIK)</em></td>
+                                <td>1,305 Kotak</td>
+                                <td>RM 11,000.00 <span style="font-size:0.75rem; color:var(--text-muted);">(1,100 Kotak)</span></td>
+                                <td>RM 2,055.00 <span style="font-size:0.75rem; color:var(--text-muted);">(205 Kotak)</span></td>
+                                <td>RM 2,055.00</td>
+                                <td><span class="price-badge">RM 13,055.00</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2026</strong></td>
+                                <td>Operasi Semasa & CSR <em>(SUKUM Ke-46 & Edaran PTj)</em></td>
+                                <td>1,248 Kotak</td>
+                                <td>RM 1,500.00 <span style="font-size:0.75rem; color:var(--text-muted);">(150 Kotak)</span></td>
+                                <td>RM 11,023.00 <span style="font-size:0.75rem; color:var(--text-muted);">(1,098 Kotak)</span></td>
+                                <td>RM 6,333.00</td>
+                                <td><span class="price-badge">RM 12,523.00</span></td>
+                            </tr>
+                            <tr style="background: rgba(56, 189, 248, 0.08); font-weight: 600;">
+                                <td><strong>SUB-JUMLAH</strong></td>
+                                <td><strong>Pencapaian Terkumpul (2025–2026)</strong></td>
+                                <td><strong>2,553 Kotak</strong> <span style="font-size:0.75rem; color:var(--accent-blue);">(61,272 Botol)</span></td>
+                                <td>RM 12,500.00 <span style="font-size:0.75rem; color:var(--text-muted);">(1,250 Kotak)</span></td>
+                                <td>RM 13,078.00 <span style="font-size:0.75rem; color:var(--text-muted);">(1,303 Kotak)</span></td>
+                                <td><strong style="color:var(--accent-emerald);">RM 8,388.00</strong> <span style="font-size:0.7rem; color:var(--accent-emerald);">(Sah Lejar SAGA)</span></td>
+                                <td><strong style="color:var(--accent-blue);">RM 25,578.00</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color:var(--accent-gold);">2027</strong></td>
+                                <td><strong>Sasaran Pasaran Kilang Industri</strong> <em>(Pasaran Luar & Runcit)</em></td>
+                                <td><strong>6,100 Kotak</strong> <span style="font-size:0.75rem; color:var(--accent-gold);">(146,400 Botol)</span></td>
+                                <td>-</td>
+                                <td>RM 74,400.00 <em>(Komersial Penuh)</em></td>
+                                <td><em>(Sasaran Aliran Masuk)</em></td>
+                                <td><span class="price-badge" style="background:rgba(251,191,36,0.2); color:var(--accent-gold);">RM 74,400.00</span></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="2">⭐ NILAI AGREGAT PROJEK (Kumulatif 2025–2027)</td>
+                                <td>8,653 Kotak (207,672 Botol)</td>
+                                <td>RM 12,500.00</td>
+                                <td>RM 87,478.00</td>
+                                <td>-</td>
+                                <td>RM 99,978.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Strategic Points Breakdown -->
+                <div class="grid-2">
+                    <div class="card" style="padding: 16px;">
+                        <h4 style="color: var(--accent-blue); font-size: 0.95rem; margin-bottom: 8px;">📊 Prestasi Sebenar Semasa (RM 25,578.00)</h4>
+                        <ul style="padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                            <li><strong style="color:#fff;">Tajaan & CSR CLMC:</strong> RM 12,500.00 (1,250 kotak / 30,000 botol) bagi Majlis Hi-Tea Konvokesyen & Kejohanan SUKUM Ke-46.</li>
+                            <li><strong style="color:#fff;">Jualan Operasi PTj & Pelajar:</strong> RM 13,078.00 (1,303 kotak / 31,272 botol) dengan <span style="color:var(--accent-emerald); font-weight:600;">RM 8,388.00 telah sah masuk ke lejar SAGA Projek 11056-0012</span>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card" style="padding: 16px;">
+                        <h4 style="color: var(--accent-gold); font-size: 0.95rem; margin-bottom: 8px;">🚀 Sasaran Pasaran Industri 2027 (RM 74,400.00)</h4>
+                        <ul style="padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                            <li><strong style="color:#fff;">Pasaran Komersial Luar:</strong> RM 72,000.00 (6,000 kotak @ RM12.00/kotak atau RM0.50/botol) dibekalkan kepada agensi kerajaan negeri, sekolah & acara luar.</li>
+                            <li><strong style="color:#fff;">Pasaran Runcit Kampus:</strong> RM 2,400.00 (100 kotak / 2,400 botol @ RM1.00/botol) melalui mesin layan diri (vending machine) & kafetaria UniSZA.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: STATUS FASA SEMASA -->
+            <div class="slide" id="slide-11">
+                <span class="slide-tag">10. Status Terkini</span>
                 <h2 class="slide-title">Status Fasa Semasa & Pelan Tindakan Susulan</h2>
                 
                 <div class="highlight-box" style="border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.1);">
@@ -1114,9 +1231,9 @@
                 </div>
             </div>
 
-            <!-- SLIDE 11: Q&A -->
-            <div class="slide" id="slide-11">
-                <span class="slide-tag">10. Penutup</span>
+            <!-- SLIDE 12: Q&A -->
+            <div class="slide" id="slide-12">
+                <span class="slide-tag">11. Penutup</span>
                 <h2 class="slide-title" style="font-size: 2.5rem; text-align: center; margin-top: 20px;">SESI PERTANYAAN & CADANGAN</h2>
                 
                 <p style="text-align: center; color: var(--accent-blue); font-size: 1.2rem; margin-bottom: 40px;">Bicara Muafakat Menuju Pengoperasian Komersial Kilang Air UniSZA 2027</p>
@@ -1145,7 +1262,7 @@
                 <div class="progress-bar-fill" id="progressBar"></div>
             </div>
 
-            <span id="slideIndicator" style="font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--accent-blue);">Slaid 1 daripada 11</span>
+            <span id="slideIndicator" style="font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--accent-blue);">Slaid 1 daripada 12</span>
 
             <button class="btn" onclick="nextSlide()">Slaid Seterusnya ▶️</button>
         </div>
@@ -1161,7 +1278,7 @@
 
     <script>
         let currentSlide = 1;
-        const totalSlides = 11;
+        const totalSlides = 12;
 
         function showSlide(index) {
             if (index < 1) index = 1;
